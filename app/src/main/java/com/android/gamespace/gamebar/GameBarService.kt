@@ -21,6 +21,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.ServiceInfo
 import android.content.res.Configuration
 import android.graphics.PixelFormat
@@ -59,6 +60,12 @@ class GameBarService : Hilt_GameBarService() {
     @Inject lateinit var voiceChangerController: VoiceChangerController
 
     private val wm by lazy { getSystemService(WINDOW_SERVICE) as WindowManager }
+    private val crosshairController by lazy { CrosshairController(this, wm, appSettings) }
+    private val crosshairPrefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key != null && key.startsWith("gamespace_crosshair_") && !shouldClose) {
+            crosshairController.updateState()
+        }
+    }
     private val handler by lazy { Handler(Looper.getMainLooper()) }
     private val inflater by lazy { LayoutInflater.from(this) }
 
@@ -144,7 +151,9 @@ class GameBarService : Hilt_GameBarService() {
                     rootPanelView.fadeIn()
                 }
             } else {
-                voiceChangerController.stopMicPreview()
+                appSettings.unregisterOnChange(crosshairPrefListener)
+        crosshairController.hideCrosshair()
+        voiceChangerController.stopMicPreview()
                 if (safeAttached(::rootPanelView.isInitialized, rootPanelView)) {
                     rootPanelView.fadeOut {
                         rootPanelView.visibility = View.INVISIBLE
@@ -263,6 +272,8 @@ class GameBarService : Hilt_GameBarService() {
             rootBarView.alpha = 0f
             wm.addView(rootBarView, barLayoutParam)
             handler.postDelayed(firstPaint, 500)
+            appSettings.registerOnChange(crosshairPrefListener)
+            crosshairController.updateState()
             startForegroundService()
             isGameStarting = false
         }

@@ -305,4 +305,16 @@
    <string name="vulkan_driver_removed">Vulkan driver removed</string>
    <string name="vulkan_driver_default">System default</string>
    <string name="per_app_vulkan_driver_title">Vulkan driver</string>
+
+   <!-- Crosshair Overlay -->
+   <string name="crosshair_title">Crosshair</string>
+   <string name="crosshair_enable">Show crosshair</string>
+   <string name="crosshair_summary">Display a customizable static aiming reticle in games</string>
+   <string name="crosshair_style">Style</string>
+   <string name="crosshair_color">Color</string>
+   <string name="crosshair_size">Size</string>
+   <string name="crosshair_opacity">Opacity</string>
+   <string name="crosshair_offset_x">Horizontal offset</string>
+   <string name="crosshair_offset_y">Vertical offset</string>
+   <string name="crosshair_reset">Reset crosshair</string>
 </resources>

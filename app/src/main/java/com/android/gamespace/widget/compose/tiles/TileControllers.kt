@@ -32,6 +32,7 @@ import com.android.gamespace.R
 import com.android.gamespace.data.AppSettings
 import com.android.gamespace.data.VoicePreset
 import com.android.gamespace.display.DisplayEnhancerActivity
+import com.android.gamespace.settings.CrosshairActivity
 import com.android.gamespace.display.displayEnhancer
 import com.android.gamespace.utils.FpsRecorder
 import com.android.gamespace.utils.GameModeUtils.Companion.describeGameMode
@@ -451,6 +452,29 @@ object TileControllerFactory {
                 { it.disableHeadsUp }, { gameSession.setDisableHeadsUp(it) },
             )
             TileType.VOICE_CHANGER -> VoiceChangerTileController(context, type)
+            TileType.CROSSHAIR -> ToggleTileController(
+                context,
+                type,
+                read = { appSettings.crosshairEnabled },
+                write = { appSettings.crosshairEnabled = it },
+                summary = { enabledSummary(context, it) },
+                watcher = { onChange ->
+                    val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changed ->
+                        if (changed == AppSettings.KEY_CROSSHAIR_ENABLED) onChange()
+                    }
+                    appSettings.registerOnChange(listener)
+                    val cleanup: () -> Unit = { appSettings.unregisterOnChange(listener) }
+                    cleanup
+                },
+                onLongClick = {
+                    runCatching {
+                        context.startActivity(
+                            Intent(context, CrosshairActivity::class.java)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                },
+            )
         }
     }
 

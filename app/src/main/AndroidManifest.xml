@@ -94,6 +94,12 @@
             android:label="@string/fps_statistics_title" />
 
         <activity
+            android:name=".settings.CrosshairActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/crosshair_title" />
+
+        <activity
             android:name=".settings.VulkanDriversActivity"
             android:excludeFromRecents="true"
             android:exported="false"
