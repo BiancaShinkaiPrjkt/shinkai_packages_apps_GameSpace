@@ -126,7 +126,42 @@ class AppSettings @Inject constructor(private val context: Context) {
         db.edit().putInt("$KEY_VOICE_PRESET_PREFIX$packageName", presetId).apply()
     }
 
+    var crosshairEnabled: Boolean
+        get() = db.getBoolean(KEY_CROSSHAIR_ENABLED, false)
+        set(value) = db.edit().putBoolean(KEY_CROSSHAIR_ENABLED, value).apply()
+
+    var crosshairStyle: Int
+        get() = db.getInt(KEY_CROSSHAIR_STYLE, 1)
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_STYLE, value).apply()
+
+    var crosshairColor: Int
+        get() = db.getInt(KEY_CROSSHAIR_COLOR, 0xFF00FF00.toInt())
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_COLOR, value).apply()
+
+    var crosshairSize: Int
+        get() = db.getInt(KEY_CROSSHAIR_SIZE, 32)
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_SIZE, value).apply()
+
+    var crosshairOpacity: Float
+        get() = db.getFloat(KEY_CROSSHAIR_OPACITY, 1.0f)
+        set(value) = db.edit().putFloat(KEY_CROSSHAIR_OPACITY, value).apply()
+
+    var crosshairOffsetX: Int
+        get() = db.getInt(KEY_CROSSHAIR_OFFSET_X, 0)
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_OFFSET_X, value).apply()
+
+    var crosshairOffsetY: Int
+        get() = db.getInt(KEY_CROSSHAIR_OFFSET_Y, 0)
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_OFFSET_Y, value).apply()
+
     companion object {
+        const val KEY_CROSSHAIR_ENABLED = "gamespace_crosshair_enabled"
+        const val KEY_CROSSHAIR_STYLE = "gamespace_crosshair_style"
+        const val KEY_CROSSHAIR_COLOR = "gamespace_crosshair_color"
+        const val KEY_CROSSHAIR_SIZE = "gamespace_crosshair_size"
+        const val KEY_CROSSHAIR_OPACITY = "gamespace_crosshair_opacity"
+        const val KEY_CROSSHAIR_OFFSET_X = "gamespace_crosshair_offset_x"
+        const val KEY_CROSSHAIR_OFFSET_Y = "gamespace_crosshair_offset_y"
         const val KEY_AUTO_BRIGHTNESS_DISABLE = "gamespace_auto_brightness_disabled"
         const val KEY_3SCREENSHOT_DISABLE = "gamespace_tfgesture_disabled"
         const val KEY_STAY_AWAKE = "gamespace_stay_awake"

@@ -31,7 +31,8 @@ enum class TileType(
     BYPASS_CHARGE("bypass_charge", R.string.bypass_charge_tile_title, R.drawable.ic_bypass_charge),
     DANMAKU("danmaku", R.string.notification_danmaku, R.drawable.ic_danmaku),
     DISABLE_HEADS_UP("disable_heads_up", R.string.heads_up_tile_title, R.drawable.ic_heads_up_off),
-    VOICE_CHANGER("voice_changer", R.string.voice_changer_title, R.drawable.ic_voice_changer);
+    VOICE_CHANGER("voice_changer", R.string.voice_changer_title, R.drawable.ic_voice_changer),
+    CROSSHAIR("crosshair", R.string.crosshair_title, R.drawable.ic_crosshair);
 
     companion object {
         fun fromId(id: String) = entries.find { it.id == id }

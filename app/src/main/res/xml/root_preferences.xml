@@ -133,6 +133,15 @@
         </Preference>
 
         <Preference
+            android:key="crosshair_settings"
+            android:summary="@string/crosshair_summary"
+            android:title="@string/crosshair_title">
+            <intent
+                android:targetClass="com.android.gamespace.settings.CrosshairActivity"
+                android:targetPackage="com.android.gamespace" />
+        </Preference>
+
+        <Preference
             android:key="vulkan_drivers"
             android:summary="@string/vulkan_drivers_summary"
             android:title="@string/vulkan_drivers_title">
