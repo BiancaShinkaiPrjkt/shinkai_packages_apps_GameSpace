@@ -39,6 +39,7 @@ import com.android.systemui.screenrecord.IRecordingCallback
 import dagger.hilt.android.AndroidEntryPoint
 import com.android.gamespace.R
 import com.android.gamespace.data.AppSettings
+import com.android.gamespace.data.SystemSettings
 import com.android.gamespace.settings.SettingsActivity
 import com.android.gamespace.utils.*
 import com.android.gamespace.widget.MenuSwitcher
@@ -58,12 +59,16 @@ class GameBarService : Hilt_GameBarService() {
     @Inject lateinit var danmakuService: DanmakuService
     @Inject lateinit var fpsRecorder: FpsRecorder
     @Inject lateinit var voiceChangerController: VoiceChangerController
+    @Inject lateinit var systemSettings: SystemSettings
+    @Inject lateinit var gameModeUtils: GameModeUtils
 
     private val wm by lazy { getSystemService(WINDOW_SERVICE) as WindowManager }
     private val crosshairController by lazy { CrosshairController(this, wm, appSettings) }
+    private val heatMonitor by lazy { HeatMonitor(this, appSettings, systemSettings, gameModeUtils) }
     private val crosshairPrefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key != null && key.startsWith("gamespace_crosshair_") && !shouldClose) {
             crosshairController.updateState()
+            heatMonitor.start()
         }
     }
     private val handler by lazy { Handler(Looper.getMainLooper()) }
@@ -153,6 +158,7 @@ class GameBarService : Hilt_GameBarService() {
             } else {
                 appSettings.unregisterOnChange(crosshairPrefListener)
         crosshairController.hideCrosshair()
+        heatMonitor.stop()
         voiceChangerController.stopMicPreview()
                 if (safeAttached(::rootPanelView.isInitialized, rootPanelView)) {
                     rootPanelView.fadeOut {
