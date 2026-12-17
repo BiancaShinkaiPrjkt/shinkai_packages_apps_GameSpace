@@ -117,6 +117,27 @@
             android:max="15"
             android:min="1" />
 
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="gamespace_heat_warning"
+            android:title="@string/heat_warning_title"
+            android:summary="@string/heat_warning_summary"
+            android:defaultValue="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="gamespace_heat_warning_temp"
+            android:title="@string/heat_warning_temp_title"
+            android:dependency="gamespace_heat_warning"
+            android:defaultValue="43"
+            android:max="50"
+            android:min="38" />
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="gamespace_heat_battery_mode"
+            android:title="@string/heat_battery_mode_title"
+            android:summary="@string/heat_battery_mode_summary"
+            android:dependency="gamespace_heat_warning"
+            android:defaultValue="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -94,7 +94,15 @@ class SettingsFragment : Hilt_SettingsFragment() {
                 return@setOnPreferenceClickListener true
             }
 
-        findPreference<SliderPreference>("gamespace_bar_auto_hide_delay_sec")?.also { pref ->
+        findPreference<SliderPreference>("gamespace_heat_warning_temp")?.also { pref ->
+            pref.title = getString(R.string.heat_warning_temp_value, pref.value)
+            pref.setOnPreferenceChangeListener { _, newValue ->
+                pref.title = getString(R.string.heat_warning_temp_value, newValue as Int)
+                true
+            }
+        }
+
+                findPreference<SliderPreference>("gamespace_bar_auto_hide_delay_sec")?.also { pref ->
             pref.title = getString(R.string.gamespace_bar_auto_hide_delay_value, pref.value)
             pref.setOnPreferenceChangeListener { _, newValue ->
                 pref.title = getString(R.string.gamespace_bar_auto_hide_delay_value, newValue as Int)

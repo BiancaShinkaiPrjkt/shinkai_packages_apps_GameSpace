@@ -317,4 +317,14 @@
    <string name="crosshair_offset_x">Horizontal offset</string>
    <string name="crosshair_offset_y">Vertical offset</string>
    <string name="crosshair_reset">Reset crosshair</string>
+
+   <!-- Battery Heat Monitor -->
+   <string name="heat_warning_title">Battery heat warning</string>
+   <string name="heat_warning_summary">Notify when battery gets hot during a game session</string>
+   <string name="heat_warning_temp_title">Warning temperature</string>
+   <string name="heat_warning_temp_value">Warning temperature (%1$d°C)</string>
+   <string name="heat_battery_mode_title">Switch to Battery mode when hot</string>
+   <string name="heat_battery_mode_summary">Automatically lower game mode to Battery when threshold is reached</string>
+   <string name="heat_warning_toast">Battery temperature reached %1$d°C</string>
+   <string name="heat_warning_battery_mode">Battery reached %1$d°C, switched to Battery mode</string>
 </resources>

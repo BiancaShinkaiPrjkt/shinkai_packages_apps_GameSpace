@@ -154,7 +154,22 @@ class AppSettings @Inject constructor(private val context: Context) {
         get() = db.getInt(KEY_CROSSHAIR_OFFSET_Y, 0)
         set(value) = db.edit().putInt(KEY_CROSSHAIR_OFFSET_Y, value).apply()
 
+    var heatWarning: Boolean
+        get() = db.getBoolean(KEY_HEAT_WARNING, false)
+        set(value) = db.edit().putBoolean(KEY_HEAT_WARNING, value).apply()
+
+    var heatWarningTemp: Int
+        get() = db.getInt(KEY_HEAT_WARNING_TEMP, 43)
+        set(value) = db.edit().putInt(KEY_HEAT_WARNING_TEMP, value).apply()
+
+    var heatBatteryMode: Boolean
+        get() = db.getBoolean(KEY_HEAT_BATTERY_MODE, false)
+        set(value) = db.edit().putBoolean(KEY_HEAT_BATTERY_MODE, value).apply()
+
     companion object {
+        const val KEY_HEAT_WARNING = "gamespace_heat_warning"
+        const val KEY_HEAT_WARNING_TEMP = "gamespace_heat_warning_temp"
+        const val KEY_HEAT_BATTERY_MODE = "gamespace_heat_battery_mode"
         const val KEY_CROSSHAIR_ENABLED = "gamespace_crosshair_enabled"
         const val KEY_CROSSHAIR_STYLE = "gamespace_crosshair_style"
         const val KEY_CROSSHAIR_COLOR = "gamespace_crosshair_color"
