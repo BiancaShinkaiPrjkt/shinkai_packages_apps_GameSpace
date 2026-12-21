@@ -51,6 +51,14 @@
             android:title="@string/per_app_downscale_title" />
 
         <ListPreference
+            android:defaultValue=""
+            android:dialogTitle="@string/per_app_vulkan_driver_title"
+            android:key="per_app_vulkan_driver"
+            android:persistent="false"
+            android:summary="%s"
+            android:title="@string/per_app_vulkan_driver_title" />
+
+        <ListPreference
             android:defaultValue="0"
             android:dialogTitle="@string/per_app_voice_preset_title"
             android:entries="@array/per_app_voice_preset_entries"

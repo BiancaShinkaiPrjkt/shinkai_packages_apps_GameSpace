@@ -133,6 +133,15 @@
         </Preference>
 
         <Preference
+            android:key="vulkan_drivers"
+            android:summary="@string/vulkan_drivers_summary"
+            android:title="@string/vulkan_drivers_title">
+            <intent
+                android:targetClass="com.android.gamespace.settings.VulkanDriversActivity"
+                android:targetPackage="com.android.gamespace" />
+        </Preference>
+
+        <Preference
             android:key="display_enhancer"
             android:summary="@string/display_enhancer_summary"
             android:title="@string/display_enhancer_title">

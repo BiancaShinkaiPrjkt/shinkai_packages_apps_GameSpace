@@ -24,6 +24,7 @@ import androidx.activity.result.ActivityResult
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import com.android.gamespace.R
+import com.android.internal.util.lunaris.GameDriverUtils
 import com.android.gamespace.data.GameConfig
 import com.android.gamespace.data.UserGame
 import com.android.gamespace.settings.PerAppSettingsFragment
@@ -104,6 +105,7 @@ class AppListPreferences @JvmOverloads constructor(context: Context, attrs: Attr
         apps.removeIf { it.packageName == packageName }
         systemSettings.userGames = apps
         gameModeUtils.setIntervention(packageName, null)
+        runCatching { GameDriverUtils.setDriver(context.contentResolver, packageName, null) }
         updateAppList()
     }
 

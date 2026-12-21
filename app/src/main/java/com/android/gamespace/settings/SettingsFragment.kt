@@ -30,6 +30,8 @@ import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.settingslib.widget.SliderPreference
 import dagger.hilt.android.AndroidEntryPoint
 import com.android.gamespace.R
+import com.android.gamespace.data.VulkanDriverManager
+import javax.inject.Inject
 import com.android.gamespace.utils.BypassCharging
 import com.android.gamespace.preferences.AppListPreferences
 import com.android.gamespace.preferences.appselector.AppSelectorActivity
@@ -38,6 +40,9 @@ import com.android.gamespace.preferences.QuickStartAppPreferenceDialogFragment
 
 @AndroidEntryPoint(SettingsBasePreferenceFragment::class)
 class SettingsFragment : Hilt_SettingsFragment() {
+
+    @Inject
+    lateinit var vulkanDriverManager: VulkanDriverManager
 
     private var apps: AppListPreferences? = null
 
@@ -73,6 +78,8 @@ class SettingsFragment : Hilt_SettingsFragment() {
             val category = findPreference<Preference>("in_game_preferences") as? PreferenceCategory
             category?.removePreference(bypassChargePref)
         }
+
+        findPreference<Preference>("vulkan_drivers")?.isVisible = vulkanDriverManager.isSupported
 
         apps = findPreference(Settings.System.GAMESPACE_GAME_LIST)
         apps?.onRegisteredAppClick {
