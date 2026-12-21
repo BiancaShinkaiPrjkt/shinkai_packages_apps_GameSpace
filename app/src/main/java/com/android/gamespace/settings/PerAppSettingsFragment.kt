@@ -34,6 +34,7 @@ import com.android.gamespace.data.GameConfig
 import com.android.gamespace.data.SystemSettings
 import com.android.gamespace.data.UserGame
 import com.android.gamespace.data.VoicePreset
+import com.android.gamespace.data.VulkanDriverManager
 import com.android.gamespace.utils.GameModeUtils
 
 import java.util.Locale
@@ -52,6 +53,9 @@ class PerAppSettingsFragment : Hilt_PerAppSettingsFragment(),
 
     @Inject
     lateinit var gameModeUtils: GameModeUtils
+
+    @Inject
+    lateinit var vulkanDriverManager: VulkanDriverManager
 
     private val currentGame by lazy {
         activity?.intent?.getStringExtra(PerAppSettingsActivity.EXTRA_PACKAGE)?.let {
@@ -105,7 +109,27 @@ class PerAppSettingsFragment : Hilt_PerAppSettingsFragment(),
             )
             onPreferenceChangeListener = this@PerAppSettingsFragment
         }
-        findPreference<ListPreference>(PREF_VOICE_PRESET)?.apply {
+        findPreference<ListPreference>(PREF_VULKAN_DRIVER)?.apply {
+            val pkg = currentGame?.packageName
+            val supported = pkg != null && vulkanDriverManager.isSupported &&
+                vulkanDriverManager.canUseDriver(pkg)
+            isVisible = supported
+            if (supported && pkg != null) {
+                val installed = runCatching { vulkanDriverManager.getDrivers() }.getOrDefault(emptyList())
+                val names = mutableListOf(context.getString(R.string.vulkan_driver_default))
+                val ids = mutableListOf("")
+                installed.forEach { d ->
+                    names.add(d.name)
+                    ids.add(d.id)
+                }
+                entries = names.toTypedArray()
+                entryValues = ids.toTypedArray()
+                val currentId = vulkanDriverManager.getDriver(pkg)
+                value = if (currentId != null && ids.contains(currentId)) currentId else ""
+                onPreferenceChangeListener = this@PerAppSettingsFragment
+            }
+        }
+                findPreference<ListPreference>(PREF_VOICE_PRESET)?.apply {
             val presetId = currentGame?.packageName?.let { appSettings.getVoicePresetFor(it) }
                 ?: VoicePreset.ORIGINAL.id
             value = presetId.toString()
@@ -153,7 +177,12 @@ class PerAppSettingsFragment : Hilt_PerAppSettingsFragment(),
                 forceStop(gameInfo.packageName)
                 return true
             }
-            PREF_VOICE_PRESET -> {
+            PREF_VULKAN_DRIVER -> {
+                val id = (newValue as? String)?.takeIf { it.isNotEmpty() }
+                vulkanDriverManager.switchDriver(gameInfo.packageName, id)
+                return true
+            }
+                        PREF_VOICE_PRESET -> {
                 val presetId = (newValue as String).toIntOrNull() ?: VoicePreset.ORIGINAL.id
                 appSettings.setVoicePresetFor(gameInfo.packageName, presetId)
                 return true
@@ -173,6 +202,7 @@ class PerAppSettingsFragment : Hilt_PerAppSettingsFragment(),
         const val PREF_PREFERRED_MODE = "per_app_preferred_mode"
         const val PREF_USE_ANGLE = "per_app_use_angle"
         const val PREF_DOWNSCALE = "per_app_downscale"
+        const val PREF_VULKAN_DRIVER = "per_app_vulkan_driver"
         const val PREF_VOICE_PRESET = "per_app_voice_preset"
         const val PREF_UNREGISTER = "per_app_unregister"
     }
